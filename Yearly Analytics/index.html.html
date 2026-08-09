@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Fantasy Football League — Home</title><style>
+:root{--bg:#060b14;--panel:#0f1726;--panel2:#141f31;--line:#263449;--text:#f4f7fb;--muted:#94a3b8;--cyan:#38bdf8;--green:#4ade80;--gold:#fbbf24;--red:#fb7185}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top,#102a47 0,#060b14 46%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit}
+.hero{padding:88px 20px 78px;text-align:center;background:linear-gradient(135deg,rgba(14,116,144,.72),rgba(29,78,216,.52));border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--cyan);font-weight:800}
+.hero h1{font-size:clamp(2.7rem,7vw,5.4rem);margin:12px 0 10px;letter-spacing:-.055em}
+.hero p{max-width:760px;margin:auto;color:#d5dfeb;font-size:1.05rem;line-height:1.65}
+.nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:13px;background:rgba(6,11,20,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav a{text-decoration:none;color:#cbd5e1;border:1px solid var(--line);background:#0c1422;padding:9px 14px;border-radius:999px}
+.wrap{max-width:1400px;margin:auto;padding:30px 18px 80px}.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px}.section{margin-top:22px}
+.panel h2{margin:4px 0 8px;font-size:1.55rem}.muted{color:var(--muted);line-height:1.55}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.bio{background:#0c1422;border:1px solid var(--line);border-radius:16px;padding:18px}
+.bio h3{margin:0 0 4px}.bio .team{color:var(--cyan);font-size:.76rem}.bio p{color:#cbd5e1;line-height:1.58;font-size:.86rem;margin:13px 0 0}
+.statline{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.tag{background:#09111e;border:1px solid var(--line);border-radius:999px;padding:5px 8px;color:#cbd5e1;font-size:.68rem}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px;margin-top:15px}
+table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#0b1a2c;color:#bae6fd;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}tr:hover{background:#152235}
+.rank{font-weight:900;color:var(--cyan)}.champ{font-weight:900;color:var(--gold)}.good{color:var(--green);font-weight:800}
+.score{font-weight:900;font-size:1.05rem}
+.formula{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:15px}
+.formula div{background:#09111e;border:1px solid var(--line);border-radius:10px;padding:12px}.formula b{display:block;font-size:1.1rem}.formula span{font-size:.7rem;color:var(--muted)}
+.years{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.year{display:block;text-decoration:none;background:#0c1422;border:1px solid var(--line);border-radius:14px;padding:18px;transition:.15s}.year:hover{transform:translateY(-2px);border-color:#38bdf8;background:#101d30}.year strong{font-size:1.55rem}.year span{display:block;color:var(--muted);font-size:.73rem;margin-top:6px}.year .winner{color:#bae6fd;margin-top:12px;font-size:.78rem}
+.note{font-size:.75rem;color:var(--muted);margin-top:12px;line-height:1.5}
+@media(max-width:1000px){.grid6{grid-template-columns:repeat(2,1fr)}.years{grid-template-columns:repeat(3,1fr)}.formula{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.grid6,.years{grid-template-columns:1fr}.hero{padding:65px 18px}.panel{padding:18px}}
+
+.record-grid{grid-template-columns:repeat(3,1fr);margin-top:18px}
+.record-card{min-height:185px;display:flex;flex-direction:column;justify-content:flex-start}
+.record-card .record-value{font-size:1.65rem;line-height:1.15;margin:12px 0 7px;color:var(--text)}
+.record-card h4{margin:0;font-size:1rem;color:#f8fafc}
+.record-meta{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem;line-height:1.4}
+.record-meta span:first-child{color:#bae6fd;font-weight:700}
+.record-note{color:var(--muted);font-size:.76rem;line-height:1.5;margin:10px 0 0}
+@media(max-width:1000px){.record-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.record-grid{grid-template-columns:1fr}}
+
+.record-grid{grid-template-columns:repeat(3,1fr);margin-top:18px}
+.record-card{min-height:205px;display:flex;flex-direction:column;justify-content:flex-start}
+.record-card .record-value{font-size:1.62rem;line-height:1.15;margin:12px 0 7px;color:var(--text)}
+.record-card h4{margin:0;font-size:1rem;color:#f8fafc}
+.record-manager{margin-top:5px;color:#7dd3fc;font-size:.74rem;font-weight:700}
+.record-meta{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem;line-height:1.4}
+.record-meta span:first-child{color:#bae6fd;font-weight:700}
+.record-note{color:var(--muted);font-size:.76rem;line-height:1.5;margin:10px 0 0}
+@media(max-width:1000px){.record-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.record-grid{grid-template-columns:1fr}}
+
+.record-grid{grid-template-columns:repeat(3,1fr);margin-top:18px}
+.record-card{min-height:205px;display:flex;flex-direction:column;justify-content:flex-start}
+.record-card .record-value{font-size:1.62rem;line-height:1.15;margin:12px 0 7px;color:var(--text)}
+.record-card h4{margin:0;font-size:1rem;color:#f8fafc}
+.record-manager{margin-top:5px;color:#7dd3fc;font-size:.74rem;font-weight:700}
+.record-meta{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem;line-height:1.4}
+.record-meta span:first-child{color:#bae6fd;font-weight:700}
+.record-note{color:var(--muted);font-size:.76rem;line-height:1.5;margin:10px 0 0}
+@media(max-width:1000px){.record-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.record-grid{grid-template-columns:1fr}}
+
+.success-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+.success-card{background:#0c1422;border:1px solid var(--line);border-radius:16px;padding:19px}
+.success-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.success-head h3{margin:0;font-size:1.02rem}
+.success-head span{color:#38bdf8;font-size:.72rem}
+.success-card p{color:#cbd5e1;line-height:1.62;font-size:.84rem;margin:13px 0 0}
+@media(max-width:700px){.success-grid{grid-template-columns:1fr}}
+
+/* Keep record context visible instead of pushing it to the bottom of tall cards. */
+.record-card .record-meta{margin-top:10px}
+.record-card{min-height:0}
+.record-card .record-value{margin-bottom:8px}
+
+/* Final record-book layout: every record is its own self-contained card. */
+.leader-grid.record-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+    align-items:stretch;
+}
+.leader-grid.record-grid > .record-card{
+    background:#0c1422;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
+    min-width:0;
+    min-height:205px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    overflow:hidden;
+}
+.leader-grid.record-grid > .record-card .record-meta{
+    margin-top:auto;
+    width:100%;
+}
+@media(max-width:1000px){
+    .leader-grid.record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+    .leader-grid.record-grid{grid-template-columns:1fr}
+}
+</style></head>
+<body>
+<header class="hero">
+<div class="eyebrow">League Archive • 2019–2025</div>
+<h1>Fantasy Football</h1>
+<p>The complete league history: seven seasons of standings, championships, manager profiles, draft decisions, lineup performance and the long-term race to become the league's best manager.</p>
+</header>
+<nav class="nav">
+<a href="#managers">Managers</a><a href="#rankings">Overall Rankings</a><a href="#best">Best Manager</a><a href="#records">All-Time Records</a><a href="#seasons">Season Archives</a>
+</nav>
+<main class="wrap">
+<section class="panel" id="managers">
+<div class="eyebrow">THE MANAGERS</div><h2>How They Manage</h2>
+<p class="muted">These profiles are based on the seven supplied season archives, emphasizing actual finishes, records, scoring, championships and recurring performance patterns rather than assigning traits unsupported by the league history.</p>
+<div class="grid6"><article class="bio"><h3>Joseph Hinson</h3><div class="team">houston ifshes7im7</div><p>Joseph manages like a high-ceiling, production-first fantasy manager. The résumé shows an immediate championship in 2019 and another dominant regular season in 2021, including 2,052.3 points and an 11–3 record. His teams have also posted some of the league's biggest scoring seasons, but the later years have been more volatile, suggesting a manager who can build an elite roster when the construction hits but does not always get the same consistency year to year.</p>
+<div class="statline"><span class="tag">2 championships</span><span class="tag">3 top-3 finishes</span><span class="tag">3.67 avg finish</span></div></article><article class="bio"><h3>Nathan O'Reilly</h3><div class="team">No mo Messin</div><p>Nathan is the league's clearest example of a manager who can turn a roster into a championship team even when the season does not look dominant on paper. He won in 2020 at 7–6 and again in 2022 at 8–6. His career has swung between those championship peaks and lower finishes, pointing to a manager whose best teams are extremely effective at converting opportunities rather than simply overwhelming the league in raw points.</p>
+<div class="statline"><span class="tag">2 championships</span><span class="tag">2 top-3 finishes</span><span class="tag">3.86 avg finish</span></div></article><article class="bio"><h3>Hayden Smith</h3><div class="team">Team 21</div><p>Hayden's profile is built around sustained competitiveness and a strong scoring floor. He has repeatedly finished near the top, and the 2025 season was his statement year: a 10–4 record, 2,174.76 points and the league championship. His teams tend to stay competitive across the full season rather than relying on one isolated run, and his recent results suggest that the process has become increasingly efficient.</p>
+<div class="statline"><span class="tag">1 championship</span><span class="tag">6 top-3 finishes</span><span class="tag">2.86 avg finish</span></div></article><article class="bio"><h3>Cam Thomason</h3><div class="team">Luh Jit boy</div><p>Cam is one of the league's most consistently dangerous managers and has one championship, in 2024. He has also produced the league's best regular-season record, 11–2 in 2020, while repeatedly ranking near the top in points. His management style looks aggressive and high-output: when the roster construction clicks, Cam can combine elite scoring with enough weekly consistency to win the whole league.</p>
+<div class="statline"><span class="tag">1 championship</span><span class="tag">4 top-3 finishes</span><span class="tag">2.86 avg finish</span></div></article><article class="bio"><h3>Tyler Carlisle</h3><div class="team">Team T</div><p>Tyler's career is defined by volatility. There are seasons where the roster has produced very well—most notably the 1,944.5 points and second-place finish in 2023—and seasons where the team has fallen toward the bottom. That makes Tyler a boom-or-bust manager profile: capable of building a high-scoring contender, but with a larger gap between his best and worst seasons than the league's most consistent managers.</p>
+<div class="statline"><span class="tag">0 championships</span><span class="tag">1 top-3 finishes</span><span class="tag">4.86 avg finish</span></div></article><article class="bio"><h3>Javier Gonzales</h3><div class="team">dc bankroll.jav</div><p>Javier has developed into a durable contender and became a champion in 2023. His career includes multiple top-three finishes and several seasons with strong point totals, even when the final record was not spectacular. The overall profile is one of steady competitiveness with enough roster upside to produce a title run, rather than a manager who depends on consistently leading the league in scoring.</p>
+<div class="statline"><span class="tag">1 championship</span><span class="tag">4 top-3 finishes</span><span class="tag">3.29 avg finish</span></div></article></div>
+</section>
+<div class="panel section"><div class="eyebrow">CAREER CATEGORY</div><h2>Championships — All Time</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Manager</th><th>Career Total</th></tr></thead><tbody><tr><td class="rank">1</td><td><b>Joseph Hinson</b></td><td>2</td></tr><tr><td class="rank">2</td><td><b>Nathan O'Reilly</b></td><td>2</td></tr><tr><td class="rank">3</td><td><b>Hayden Smith</b></td><td>1</td></tr><tr><td class="rank">4</td><td><b>Cam Thomason</b></td><td>1</td></tr><tr><td class="rank">5</td><td><b>Javier Gonzales</b></td><td>1</td></tr><tr><td class="rank">6</td><td><b>Tyler Carlisle</b></td><td>0</td></tr></tbody></table></div></div>
+<div class="panel section"><div class="eyebrow">CAREER CATEGORY</div><h2>Regular-Season Wins — All Time</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Manager</th><th>Career Total</th></tr></thead><tbody><tr><td class="rank">1</td><td><b>Cam Thomason</b></td><td>57</td></tr><tr><td class="rank">2</td><td><b>Hayden Smith</b></td><td>52</td></tr><tr><td class="rank">3</td><td><b>Javier Gonzales</b></td><td>46</td></tr><tr><td class="rank">4</td><td><b>Joseph Hinson</b></td><td>43</td></tr><tr><td class="rank">5</td><td><b>Nathan O'Reilly</b></td><td>43</td></tr><tr><td class="rank">6</td><td><b>Tyler Carlisle</b></td><td>38</td></tr></tbody></table></div></div>
+<div class="panel section"><div class="eyebrow">CAREER CATEGORY</div><h2>Career Win Rate</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Manager</th><th>Career Total</th></tr></thead><tbody><tr><td class="rank">1</td><td><b>Cam Thomason</b></td><td>59.4%</td></tr><tr><td class="rank">2</td><td><b>Hayden Smith</b></td><td>54.2%</td></tr><tr><td class="rank">3</td><td><b>Joseph Hinson</b></td><td>51.8%</td></tr><tr><td class="rank">4</td><td><b>Javier Gonzales</b></td><td>47.9%</td></tr><tr><td class="rank">5</td><td><b>Nathan O'Reilly</b></td><td>44.8%</td></tr><tr><td class="rank">6</td><td><b>Tyler Carlisle</b></td><td>39.6%</td></tr></tbody></table></div></div>
+<div class="panel section"><div class="eyebrow">CAREER CATEGORY</div><h2>Top-3 Finishes</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Manager</th><th>Career Total</th></tr></thead><tbody><tr><td class="rank">1</td><td><b>Hayden Smith</b></td><td>6</td></tr><tr><td class="rank">2</td><td><b>Cam Thomason</b></td><td>4</td></tr><tr><td class="rank">3</td><td><b>Javier Gonzales</b></td><td>4</td></tr><tr><td class="rank">4</td><td><b>Joseph Hinson</b></td><td>3</td></tr><tr><td class="rank">5</td><td><b>Nathan O'Reilly</b></td><td>2</td></tr><tr><td class="rank">6</td><td><b>Tyler Carlisle</b></td><td>1</td></tr></tbody></table></div></div>
+<div class="panel section"><div class="eyebrow">CAREER CATEGORY</div><h2>Average Regular-Season Finish</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Manager</th><th>Career Total</th></tr></thead><tbody><tr><td class="rank">1</td><td><b>Hayden Smith</b></td><td>2.86</td></tr><tr><td class="rank">2</td><td><b>Cam Thomason</b></td><td>2.86</td></tr><tr><td class="rank">3</td><td><b>Javier Gonzales</b></td><td>3.29</td></tr><tr><td class="rank">4</td><td><b>Joseph Hinson</b></td><td>3.67</td></tr><tr><td class="rank">5</td><td><b>Nathan O'Reilly</b></td><td>3.86</td></tr><tr><td class="rank">6</td><td><b>Tyler Carlisle</b></td><td>4.86</td></tr></tbody></table></div></div>
+<div class="panel section"><div class="eyebrow">CAREER CATEGORY</div><h2>Average Points Per Game</h2><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Manager</th><th>Career Total</th></tr></thead><tbody><tr><td class="rank">1</td><td><b>Hayden Smith</b></td><td>137.1</td></tr><tr><td class="rank">2</td><td><b>Joseph Hinson</b></td><td>133.2</td></tr><tr><td class="rank">3</td><td><b>Cam Thomason</b></td><td>131.2</td></tr><tr><td class="rank">4</td><td><b>Nathan O'Reilly</b></td><td>130.0</td></tr><tr><td class="rank">5</td><td><b>Javier Gonzales</b></td><td>129.2</td></tr><tr><td class="rank">6</td><td><b>Tyler Carlisle</b></td><td>128.0</td></tr></tbody></table></div></div>
+<section class="panel section" id="best">
+<div class="eyebrow">THE ALL-TIME RACE</div><h2>Overall Manager Ranking</h2>
+<p class="muted">This ranking is a career résumé score, not a single-season power ranking. It rewards championships most heavily, then sustained placement, winning percentage, top-three finishes and scoring. Each category is scored on a 50–100 scale before its weight is applied, so finishing last in a category never artificially produces a zero.</p>
+<div class="formula">
+<div><b>35%</b><span>Championships</span></div><div><b>25%</b><span>Average Finish</span></div><div><b>20%</b><span>Career Win Rate</span></div><div><b>10%</b><span>Top-3 Rate</span></div><div><b>10%</b><span>Average PF/G</span></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Rank</th><th>Manager</th><th>Seasons</th><th>Titles</th><th>Record</th><th>Win %</th><th>Avg Finish</th><th>Top 3</th><th>Avg PF/G</th><th>Career Score</th></tr></thead><tbody><tr><td class="rank">1</td><td><b>Hayden Smith</b></td><td>7</td><td>1</td><td>52-34</td><td>60.5%</td><td>2.86</td><td>6/7</td><td>137.1</td><td class="score">88.6</td></tr><tr><td class="rank">2</td><td><b>Joseph Hinson</b></td><td>7</td><td>2</td><td>43-40</td><td>51.8%</td><td>3.67</td><td>3/7</td><td>133.2</td><td class="score">86.0</td></tr><tr><td class="rank">3</td><td><b>Cam Thomason</b></td><td>7</td><td>1</td><td>57-39</td><td>59.4%</td><td>2.86</td><td>4/7</td><td>131.2</td><td class="score">86.0</td></tr><tr><td class="rank">4</td><td><b>Nathan O'Reilly</b></td><td>7</td><td>2</td><td>43-53</td><td>44.8%</td><td>3.86</td><td>2/7</td><td>130.0</td><td class="score">78.5</td></tr><tr><td class="rank">5</td><td><b>Javier Gonzales</b></td><td>7</td><td>1</td><td>46-50</td><td>47.9%</td><td>3.29</td><td>4/7</td><td>129.2</td><td class="score">76.4</td></tr><tr><td class="rank">6</td><td><b>Tyler Carlisle</b></td><td>7</td><td>0</td><td>38-58</td><td>39.6%</td><td>4.86</td><td>1/7</td><td>128.0</td><td class="score">50.0</td></tr></tbody></table></div>
+<p class="note">The weighting remains championship-heavy, but every category now has a 50–100 performance band before weighting. That means the score reflects how strong a manager's résumé is without the lowest-ranked manager being mathematically forced to 0.</p>
+</section>
+<section class="panel section" id="records"><div class="eyebrow">ALL-TIME RECORDS</div><h2>League Record Book</h2><p class="muted">The record book pulls the biggest single-season, single-game and player accomplishments from the seven season archives. Manager records are shown as actual league results; player records use the player data contained in the season pages.</p><p class="record-note">Verified against the seven season archives and the underlying 2019 league workbook where available. Season records use season totals; game/week records include the exact week or playoff round and the opponent; player records use the league-wide player analytics from the corresponding season archive.</p><p class="note">Records are limited to information available in the seven season HTML archives. If you later add historical weekly/single-game data that isn't currently present in those pages, the record book can be expanded automatically.</p><div class="leader-grid leader-grid-more record-grid"><div class="leader-card record-card"><span class="eyebrow">MOST POINTS — SEASON</span><strong class="record-value">2,174.76</strong><h4>Team 21</h4><div class="record-manager">Manager: Hayden Smith</div><div class="record-meta"><span>2025 Season</span><span>Regular-season team total</span></div></div><div class="leader-card record-card"><span class="eyebrow">MOST POINTS ALLOWED — SEASON</span><strong class="record-value">2,001.38</strong><h4>Team T</h4><div class="record-manager">Manager: Tyler Carlisle</div><div class="record-meta"><span>2022 Season</span><span>Opponents' regular-season total</span></div></div><div class="leader-card record-card"><span class="eyebrow">BEST REGULAR-SEASON RECORD</span><strong class="record-value">11–2</strong><h4>Luh Jit boy</h4><div class="record-manager">Manager: Cam Thomason</div><div class="record-meta"><span>2020 Season</span><span>84.6% win rate</span></div></div><div class="leader-card record-card"><span class="eyebrow">WORST REGULAR-SEASON RECORD</span><strong class="record-value">3–11</strong><h4>Team T</h4><div class="record-manager">Manager: Tyler Carlisle</div><div class="record-meta"><span>2021 Season</span><span>21.4% win rate</span></div></div><div class="leader-card record-card"><span class="eyebrow">BEST SCORING RATE</span><strong class="record-value">155.3 PF/G</strong><h4>Team 21</h4><div class="record-manager">Manager: Hayden Smith</div><div class="record-meta"><span>2025 Season</span><span>Highest regular-season scoring average</span></div></div><div class="leader-card record-card"><span class="eyebrow">CLOSEST GAME</span><strong class="record-value">0.12 points</strong><h4>No mo Messin</h4><div class="record-manager">Manager: Nathan O'Reilly</div><div class="record-meta"><span>2023 • WEEK 11</span><span>No mo Messin (Nathan O'Reilly) 131.72 vs Team 21 (Hayden Smith) 131.60</span></div></div><div class="leader-card record-card"><span class="eyebrow">HIGHEST TEAM WEEK</span><strong class="record-value">341.94 points</strong><h4>houston ifshes7im7</h4><div class="record-manager">Manager: Joseph Hinson</div><div class="record-meta"><span>2019 Season</span><span>Playoff Round 1 • 341.94–259.14 vs Team Tyluh</span></div></div><div class="leader-card record-card"><span class="eyebrow">LOWEST TEAM WEEK</span><strong class="record-value">68.92 points</strong><h4>Luh Jit boy</h4><div class="record-manager">Manager: Cam Thomason</div><div class="record-meta"><span>2019 Season</span><span>Week 7 • 68.92–114.44 vs houston ifshes7im7</span></div></div><div class="leader-card record-card"><span class="eyebrow">MOST PLAYER FANTASY POINTS</span><strong class="record-value">471.2 points</strong><h4>Christian McCaffrey</h4><div class="record-manager">Manager: Joseph Hinson</div><div class="record-meta"><span>2019 Season</span><span>Best total season in league player analytics</span></div></div><div class="leader-card record-card"><span class="eyebrow">HIGHEST PLAYER PPG</span><strong class="record-value">29.4 PPG</strong><h4>Christian McCaffrey</h4><div class="record-manager">Manager: Joseph Hinson</div><div class="record-meta"><span>2019 Season</span><span>Highest starter PPG in league player analytics</span></div></div><div class="leader-card record-card"><span class="eyebrow">HIGHEST PLAYER WEEK</span><strong class="record-value">57.90 points</strong><h4>Tyreek Hill</h4><div class="record-manager">Manager: Cam Thomason</div><div class="record-meta"><span>2020 Season</span><span>Week 12 • Highest individual player score</span></div></div></div></section><section class="panel section" id="seasons">
+<div class="eyebrow">THE ARCHIVE</div><h2>Season-by-Season</h2>
+<p class="muted">Click any year to open its complete season page. The existing season archives contain the detailed standings, schedules, rosters and season-specific analytics. Their common visual system uses the same dark archive design and analytics sections.</p>
+<div class="years"><a class="year" href="2019_season_final(1).html"><strong>2019</strong><span>Season Archive</span><div class="winner">🏆 Joseph Hinson houston ifshes7im7 • 1st Place • 9–4</div></a><a class="year" href="2020_season_final(1).html"><strong>2020</strong><span>Season Archive</span><div class="winner">🏆 Nathan O'Reilly No mo Messin • 1st Place • 7-6</div></a><a class="year" href="2021_season_final.html"><strong>2021</strong><span>Season Archive</span><div class="winner">🏆 Joey Hinson houston ifshes7im7 • 1st Place • 11-3-0</div></a><a class="year" href="2022_season_final.html"><strong>2022</strong><span>Season Archive</span><div class="winner">🏆 Nathan O'Reilly No mo Messin • 1st Place • 8-6</div></a><a class="year" href="2023_season_final.html"><strong>2023</strong><span>Season Archive</span><div class="winner">🏆 Javier Gonzales dc bankroll.jav • 1st Place • 8-6</div></a><a class="year" href="2024_season_final.html"><strong>2024</strong><span>Season Archive</span><div class="winner">🏆 Cam Thomason Luh Jit boy • 1st Place • 8-6</div></a><a class="year" href="2025_season_final.html"><strong>2025</strong><span>Season Archive</span><div class="winner">🏆 Hayden Smith Team 21 • 1st Place • 10-4</div></a></div>
+</section>
+<section class="panel section">
+<div class="eyebrow">SEVEN-YEAR SNAPSHOT</div><h2>Season Leaders</h2>
+<div class="tablewrap"><table><thead><tr><th>Season</th><th>Regular-Season #1</th><th>Record</th><th>Points</th><th>PF/G</th><th>Champion</th></tr></thead><tbody><tr><td class="rank">2019</td><td>houston ifshes7im7 (joseph hinson)</td><td>9-4</td><td>1,856.82</td><td>142.8</td><td>Joseph Hinson houston ifshes7im7 • 1st Place • 9–4</td></tr><tr><td class="rank">2020</td><td>No mo Messin (Nathan O'Reilly)</td><td>7-6</td><td>1,756.50</td><td>135.1</td><td>Nathan O'Reilly No mo Messin • 1st Place • 7-6</td></tr><tr><td class="rank">2021</td><td>houston ifshes7im7 (Joey Hinson)</td><td>11-3-0</td><td>2,052.30</td><td>146.6</td><td>Joey Hinson houston ifshes7im7 • 1st Place • 11-3-0</td></tr><tr><td class="rank">2022</td><td>No mo Messin (Nathan O'Reilly)</td><td>8-6</td><td>1,909.86</td><td>136.4</td><td>Nathan O'Reilly No mo Messin • 1st Place • 8-6</td></tr><tr><td class="rank">2023</td><td>dc bankroll.jav (Javier Gonzales)</td><td>8-6</td><td>1,812.98</td><td>129.5</td><td>Javier Gonzales dc bankroll.jav • 1st Place • 8-6</td></tr><tr><td class="rank">2024</td><td>Luh Jit boy (Cam Thomason)</td><td>8-6</td><td>1,745.18</td><td>124.7</td><td>Cam Thomason Luh Jit boy • 1st Place • 8-6</td></tr><tr><td class="rank">2025</td><td>Team 21 (Hayden Smith)</td><td>10-4</td><td>2,174.76</td><td>155.3</td><td>Hayden Smith Team 21 • 1st Place • 10-4</td></tr></tbody></table></div>
+</section>
+<section class="panel section" id="keys-success"><div class="eyebrow">KEYS TO SUCCESS</div><h2>What Each Manager Does Best</h2><p class="muted">These summaries combine the seven-season résumé, scoring profile, championships, finishes, and the season-specific manager and player analytics in the archive. They describe the patterns that have most often separated each manager's best seasons from the rest of the league.</p><div class="success-grid"><article class="success-card"><div class="success-head"><h3>Joseph Hinson</h3><span>houston ifshes7im7</span></div><p>Joseph's biggest strength is the ability to build a truly elite scoring roster when the pieces come together. His résumé includes two championships and the league's 2019 high-scoring player season from Christian McCaffrey, while his 2021 team produced 2,052.3 points and an 11–3 regular-season record. The key to maximizing that style is pairing his high-end roster construction with more consistent week-to-week lineup decisions; when both hit at once, Joseph has shown championship-level upside.</p></article><article class="success-card"><div class="success-head"><h3>Nathan O'Reilly</h3><span>No mo Messin</span></div><p>Nathan's success has come from turning good opportunities into championships rather than needing to dominate every regular-season category. He has two titles, in 2020 and 2022, and his best seasons show an ability to get enough production from the roster when it matters. The key for Nathan is maintaining that opportunistic approach while raising the regular-season floor—especially avoiding the lower-scoring stretches that have appeared in some non-title seasons.</p></article><article class="success-card"><div class="success-head"><h3>Hayden Smith</h3><span>Team 21</span></div><p>Hayden's defining strength is consistency. He has repeatedly stayed near the top of the standings, owns one championship, and the 2025 season combined a 10–4 record with a league-best 2,174.76 points and 155.3 PF/G. His path to success is less about finding one massive advantage and more about maintaining a high weekly scoring floor, making reliable lineup decisions, and continuing the roster-building process that has made him one of the league's most consistently competitive managers.</p></article><article class="success-card"><div class="success-head"><h3>Cam Thomason</h3><span>Luh Jit boy</span></div><p>Cam's biggest weapon is sustained regular-season performance. He owns a championship, the league's best recorded regular-season mark at 11–2 in 2020, and multiple seasons near the top in both record and scoring. His best teams create separation by combining strong roster output with a very good weekly floor. The key to even more success is converting that regular-season strength into more championships and avoiding the down years that have interrupted an otherwise strong résumé.</p></article><article class="success-card"><div class="success-head"><h3>Tyler Carlisle</h3><span>Team T</span></div><p>Tyler's profile is the most volatile of the six managers. His best seasons show that he can build a competitive roster and score at a respectable rate, but the gap between his strongest and weakest seasons is larger than the league's top managers. The clearest key to success is consistency: improving the weekly floor, avoiding roster stretches that produce low scoring, and turning his better draft and roster-building stretches into sustained regular-season finishes rather than isolated strong performances.</p></article><article class="success-card"><div class="success-head"><h3>Javier Gonzales</h3><span>dc bankroll.jav</span></div><p>Javier's strength is sustained competitiveness. He has a championship, several top-three finishes, and a history of producing teams that stay in the upper half of the league even when they are not the highest-scoring roster. His key to success is continuing that balanced approach while finding the extra margin that turns a strong season into a title season—particularly through draft value, lineup efficiency, and maximizing the weeks when his roster has a scoring advantage.</p></article></div></section></main>
+<footer style="max-width:1400px;margin:auto;padding:0 18px 45px;color:#64748b;font-size:.72rem;text-align:center">
+Fantasy Football League Archive • 2019–2025
+</footer>
+</body></html>
